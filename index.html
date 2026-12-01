@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f1e7,#0b1d24);--paper:light-dark(#fffdf8,#12303a);--ink:light-dark(#14262d,#eef3f1);--mute:light-dark(#5b6b70,#9fb4b5);
 --teal:#0f3a4a;--teal2:#167a7f;--mint:#0da9a6;--gold:#e9d9a0;--wood:#8a5a36;--line:light-dark(#e6dcc8,#1f4552);
---sci:#2f9e6e;--math:#2f7fbf;--ar:#8a3ab8}
+--sci:#2f9e6e;--math:#2f7fbf;--ar:#8a3ab8;--soc:#b5832a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -177,7 +177,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <span class="kick">العلوم والرياضيات ولغتي · الفصل الدراسي الأول</span>
+  <span class="kick">العلوم والرياضيات ولغتي والدراسات الاجتماعية · الفصل الدراسي الأول</span>
   <h1>الكتاب التفاعلي</h1>
   <p>كتبٌ تُقلَّب كالكتاب الورقي، وفي كل درسٍ شرحٌ تفاعلي وتمارين وألعاب ومجسّمات — من الصف الأول الابتدائي إلى الثالث المتوسط.</p>
   <div class="cta">
@@ -190,7 +190,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
     <span class="lgo">ادخل المعمل ←</span>
   </a>
   <ul class="stats">
-    <li><b>٢١</b><span>كتابًا تفاعليًّا</span></li>
+    <li><b>٢٤</b><span>كتابًا تفاعليًّا</span></li>
     <li><b>٦</b><span>صفوف دراسية</span></li>
     <li><b>٣</b><span>طرق للوصول</span></li>
     <li><b>١٠٠٪</b><span>يعمل دون إنترنت</span></li>
@@ -215,6 +215,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
       <button class="tab" data-f="science" aria-pressed="false">العلوم</button>
       <button class="tab" data-f="math" aria-pressed="false">الرياضيات</button>
       <button class="tab" data-f="arabic" aria-pressed="false">لغتي</button>
+      <button class="tab" data-f="social" aria-pressed="false">الدراسات الاجتماعية</button>
     </div>
   </div>
   <div class="grid" id="grid"></div>
@@ -294,7 +295,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
     <a class="wa" href="https://wa.me/966509230447" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>واتساب · <bdi dir="ltr">0509230447</bdi></a>
     <a class="tg" href="https://t.me/falkalil85" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>تليجرام · <bdi dir="ltr">@falkalil85</bdi></a>
   </div>
-  <small>الكتاب التفاعلي · العلوم والرياضيات ولغتي · الفصل الدراسي الأول ١٤٤٨هـ</small>
+  <small>الكتاب التفاعلي · العلوم والرياضيات ولغتي والدراسات الاجتماعية · الفصل الدراسي الأول ١٤٤٨هـ</small>
 </footer>
 <a class="float" href="https://wa.me/966509230447" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg style="color:#fff"><use href="#i-wa"/></svg></a>
 
@@ -318,20 +319,25 @@ for(let g=1;g<=6;g++){
     off:`https://github.com/Falkalil/arabic/raw/main/download/arabic${g}-offline.zip`,
     gh:`https://github.com/Falkalil/arabic/tree/main/grade${g}`});
 }
+for(let g=4;g<=6;g++){
+  books.push({s:'social',g,name:'الدراسات الاجتماعية',url:`https://falkalil.github.io/social/grade${g}/`,
+    file:`https://github.com/Falkalil/social/raw/main/download/social${g}-offline.zip`,fileLbl:'دون إنترنت',icon:'i-open',
+    gh:`https://github.com/Falkalil/social/tree/main/grade${g}`});
+}
 for(let g=7;g<=9;g++){
   books.push({s:'science',g,name:'العلوم',url:`https://falkalil.github.io/science-mid/grade${g}/`,
     file:`https://github.com/Falkalil/science-mid/raw/main/grade${g}/download/science${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
     off:`https://github.com/Falkalil/science-mid/raw/main/grade${g}/download/science${g}-offline.zip`,
     gh:`https://github.com/Falkalil/science-mid/tree/main/grade${g}`});
 }
-const SO={science:0,math:1,arabic:2};
+const SO={science:0,math:1,arabic:2,social:3};
 const shelfOrder=[...books].sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
 document.getElementById('shelf').innerHTML=shelfOrder.map(b=>`<a href="#books" title="${b.name} – الصف ${G[b.g-1]}"><img src="covers/${b.s}${b.g}.webp" alt="غلاف ${b.name} الصف ${G[b.g-1]}"></a>`).join('');
 const grid=document.getElementById('grid');
 function render(f){
   grid.innerHTML=books.filter(b=>f==='all'||b.s===f).sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>`
   <article class="card">
-    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><img loading="lazy" src="covers/${b.s}${b.g}.webp" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':'ar'})">${b.name}</span></a>
+    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><img loading="lazy" src="covers/${b.s}${b.g}.webp" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':'ar'})">${b.name}</span></a>
     <h3>${b.name} — الصف ${G[b.g-1]}<small>الفصل الدراسي الأول · الجزء الأول</small></h3>
     <div class="dl">
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
