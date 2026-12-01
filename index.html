@@ -163,13 +163,13 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
 <header class="hero" id="top"><div class="wrap">
   <span class="kick">العلوم والرياضيات ولغتي · الفصل الدراسي الأول</span>
   <h1>الكتاب التفاعلي</h1>
-  <p>كتبٌ تُقلَّب كالكتاب الورقي، وفي كل درسٍ شرحٌ تفاعلي وتمارين وألعاب ومجسّمات — من الصف الأول إلى السادس الابتدائي.</p>
+  <p>كتبٌ تُقلَّب كالكتاب الورقي، وفي كل درسٍ شرحٌ تفاعلي وتمارين وألعاب ومجسّمات — من الصف الأول الابتدائي إلى الثالث المتوسط.</p>
   <div class="cta">
     <a class="btn gold" href="#books"><svg><use href="#i-open"/></svg>تصفّح الكتب</a>
     <a class="btn ghost" href="#video">شاهد المزايا</a>
   </div>
   <ul class="stats">
-    <li><b>١٨</b><span>كتابًا تفاعليًّا</span></li>
+    <li><b>٢١</b><span>كتابًا تفاعليًّا</span></li>
     <li><b>٦</b><span>صفوف دراسية</span></li>
     <li><b>٣</b><span>طرق للوصول</span></li>
     <li><b>١٠٠٪</b><span>يعمل دون إنترنت</span></li>
@@ -279,7 +279,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
 
 <script>
 {
-const G=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const G=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','الأول المتوسط','الثاني المتوسط','الثالث المتوسط'];
 const books=[];
 for(let g=1;g<=6;g++){
   const sp=g===5?'':'grade'+g+'/';
@@ -296,6 +296,12 @@ for(let g=1;g<=6;g++){
     file:`https://github.com/Falkalil/arabic/raw/main/download/arabic${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
     off:`https://github.com/Falkalil/arabic/raw/main/download/arabic${g}-offline.zip`,
     gh:`https://github.com/Falkalil/arabic/tree/main/grade${g}`});
+}
+for(let g=7;g<=9;g++){
+  books.push({s:'science',g,name:'العلوم',url:`https://falkalil.github.io/science-mid/grade${g}/`,
+    file:`https://github.com/Falkalil/science-mid/raw/main/grade${g}/download/science${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
+    off:`https://github.com/Falkalil/science-mid/raw/main/grade${g}/download/science${g}-offline.zip`,
+    gh:`https://github.com/Falkalil/science-mid/tree/main/grade${g}`});
 }
 const SO={science:0,math:1,arabic:2};
 const shelfOrder=[...books].sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
