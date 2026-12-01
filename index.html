@@ -187,7 +187,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
   <div class="libhead">
     <div>
       <h2>مكتبة الكتب</h2>
-      <p class="lead">اختر الكتاب: افتحه مباشرةً من المتصفح، أو حمّل تطبيقه، أو انتقل إلى ملفاته على GitHub.</p>
+      <p class="lead">اختر الكتاب: افتحه مباشرةً من المتصفح، أو حمّل تطبيقه، أو نزّل نسخته التي تعمل دون إنترنت.</p>
     </div>
     <div class="tabs" role="group" aria-label="تصفية حسب المادة">
       <button class="tab" data-f="all" aria-pressed="true">الكل</button>
@@ -253,7 +253,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
     </div>
     <div class="pane" id="p4" role="tabpanel" hidden>
       <ol class="steps">
-        <li><b>نزّل الملف</b><span>اضغط «دون إنترنت» تحت الكتاب، أو من مجلدات download على GitHub: <a href="https://github.com/Falkalil/math/tree/main/download" target="_blank" rel="noopener">الرياضيات</a> · <a href="https://github.com/Falkalil/arabic/tree/main/download" target="_blank" rel="noopener">لغتي</a>.</span></li>
+        <li><b>نزّل الملف</b><span>اضغط «دون إنترنت» تحت الكتاب.</span></li>
         <li><b>احفظ الصفحة</b><span>من قائمة المتصفح اختر «حفظ باسم» أو «تنزيل الصفحة».</span></li>
         <li><b>انقله لأي جهاز</b><span>عبر الفلاش أو الواتساب أو البريد.</span></li>
         <li><b>افتحه بالمتصفح</b><span>يعمل الملف كاملًا دون إنترنت ودون تثبيت.</span></li>
@@ -316,7 +316,6 @@ function render(f){
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
       <a href="${b.file}" target="_blank" rel="noopener" data-dl="${b.s}${b.g}"><svg><use href="#${b.icon}"/></svg>${b.fileLbl}<span class="n" data-n="${b.s}${b.g}"></span></a>
       ${b.off?`<a href="${b.off}" target="_blank" rel="noopener" title="ملف واحد يُفتح في المتصفح دون إنترنت بعد فك الضغط"><svg><use href="#i-open"/></svg>دون إنترنت</a>`:''}
-      <a href="${b.gh}" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
     </div>
   </article>`).join('');
 }
