@@ -67,6 +67,8 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12);opacity:1
 .tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);padding:5px;border-radius:14px;flex-wrap:wrap}
 .tab{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:none;color:var(--ink);font:800 15.5px Tajawal,sans-serif;cursor:pointer}
 .tab[aria-pressed=true]{background:var(--teal);color:#fff}
+.semtabs{margin-bottom:8px;flex-wrap:nowrap}.semtabs .tab{flex:1;padding:8px 12px;white-space:nowrap}.semtabs .tab[aria-pressed=true]{background:var(--gold);color:#0a2a35}
+.soon{grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--paper);border:1px dashed var(--line);border-radius:18px;font:800 18px Tajawal,sans-serif;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px;margin-top:30px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 0 var(--line);transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,58,74,.16)}
@@ -196,7 +198,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <span class="kick">العلوم والرياضيات ولغتي والدراسات الاجتماعية · الفصل الدراسي الأول</span>
+  <span class="kick">العلوم والرياضيات ولغتي والدراسات الاجتماعية · <span class="semName">الفصل الدراسي الأول</span></span>
   <h1>الكتاب التفاعلي</h1>
   <p>كتبٌ تُقلَّب كالكتاب الورقي، وفي كل درسٍ شرحٌ تفاعلي وتمارين وألعاب ومجسّمات — من الصف الأول الابتدائي إلى الثالث المتوسط.</p>
   <div class="cta">
@@ -229,12 +231,18 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
       <h2>مكتبة الكتب</h2>
       <p class="lead">اختر الكتاب: افتحه مباشرةً من المتصفح، أو حمّل تطبيقه، أو نزّل نسخته التي تعمل دون إنترنت.</p>
     </div>
+    <div>
+    <div class="tabs semtabs" role="group" aria-label="اختيار الفصل الدراسي">
+      <button class="tab" data-sem="1" aria-pressed="true">الفصل الدراسي الأول</button>
+      <button class="tab" data-sem="2" aria-pressed="false">الفصل الدراسي الثاني</button>
+    </div>
     <div class="tabs" role="group" aria-label="تصفية حسب المادة">
       <button class="tab" data-f="all" aria-pressed="true">الكل</button>
       <button class="tab" data-f="science" aria-pressed="false">العلوم</button>
       <button class="tab" data-f="math" aria-pressed="false">الرياضيات</button>
       <button class="tab" data-f="arabic" aria-pressed="false">لغتي</button>
       <button class="tab" data-f="social" aria-pressed="false">الدراسات الاجتماعية</button>
+    </div>
     </div>
   </div>
   <div class="grid" id="grid"></div>
@@ -325,7 +333,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
     <a class="wa" href="https://wa.me/966509230447" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>واتساب · <bdi dir="ltr">0509230447</bdi></a>
     <a class="tg" href="https://t.me/falkalil85" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>تليجرام · <bdi dir="ltr">@falkalil85</bdi></a>
   </div>
-  <small>الكتاب التفاعلي للمرحلة الابتدائية</small>
+  <small>الكتاب التفاعلي للمرحلة الابتدائية · <span class="semName">الفصل الدراسي الأول</span></small>
 </footer>
 <a class="float" href="https://wa.me/966509230447" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg style="color:#fff"><use href="#i-wa"/></svg></a>
 
@@ -365,11 +373,15 @@ const SO={science:0,math:1,arabic:2,social:3};
 const shelfOrder=[...books].sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
 document.getElementById('shelf').innerHTML=shelfOrder.map(b=>`<a href="#books" title="${b.name} – الصف ${G[b.g-1]}"><img src="covers/${b.s}${b.g}.webp" alt="غلاف ${b.name} الصف ${G[b.g-1]}"></a>`).join('');
 const grid=document.getElementById('grid');
-function render(f){
-  grid.innerHTML=books.filter(b=>f==='all'||b.s===f).sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>`
+const SN={1:'الفصل الدراسي الأول',2:'الفصل الدراسي الثاني'},PN={1:'الجزء الأول',2:'الجزء الثاني'};
+let sem=1,curF='all';
+function render(f){curF=f;
+  const list=books.filter(b=>(b.sem||1)===sem&&(f==='all'||b.s===f));
+  if(!list.length){grid.innerHTML=`<div class="soon">كتب ${SN[sem]} قريبًا بإذن الله</div>`;return}
+  grid.innerHTML=list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>`
   <article class="card">
     <a class="cover" href="${b.url}" target="_blank" rel="noopener"><img loading="lazy" src="covers/${b.s}${b.g}.webp" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':'ar'})">${b.name}</span></a>
-    <h3>${b.name} — الصف ${G[b.g-1]}<small>الفصل الدراسي الأول · الجزء الأول</small></h3>
+    <h3>${b.name} — الصف ${G[b.g-1]}<small>${SN[b.sem||1]} · ${PN[b.sem||1]}</small></h3>
     <div class="dl">
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
       <a href="${b.file}" target="_blank" rel="noopener" data-dl="${b.s}${b.g}"><svg><use href="#${b.icon}"/></svg>${b.fileLbl}<span class="n" data-n="${b.s}${b.g}"></span></a>
@@ -379,6 +391,10 @@ function render(f){
     </div>
   </article>`).join('');
 }
+function setSem(n){sem=n;document.querySelectorAll('[data-sem]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sem===n));
+  document.querySelectorAll('.semName').forEach(e=>e.textContent=SN[n]);try{localStorage.setItem('book-sem',n)}catch(e){}
+  render(curF);if(typeof paintBooks==='function')paintBooks()}
+document.querySelectorAll('[data-sem]').forEach(t=>t.addEventListener('click',()=>setSem(+t.dataset.sem)));
 render('all');
 document.querySelectorAll('[data-f]').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===t));render(t.dataset.f);paintBooks()}));
@@ -409,6 +425,7 @@ hit('visits',firstToday).then(n=>{if(firstToday)store.set('kv-day',today);docume
 hit('downloads',false).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{});
 const perBook={};
 function paintBooks(){document.querySelectorAll('[data-n]').forEach(e=>{const v=perBook[e.dataset.n];e.textContent=v?' ('+fmt(v)+')':''})}
+try{const sv=+localStorage.getItem('book-sem');if(sv===2)setSem(2)}catch(e){}
 books.forEach(b=>{const k=b.s+b.g;hit('dl-'+k,false).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{})});
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-dl]');if(!a)return;const k=a.dataset.dl;
   hit('dl-'+k,true).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{});
