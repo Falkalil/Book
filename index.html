@@ -68,6 +68,13 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12);opacity:1
 .tab{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:none;color:var(--ink);font:800 15.5px Tajawal,sans-serif;cursor:pointer}
 .tab[aria-pressed=true]{background:var(--teal);color:#fff}
 .semtabs{margin-bottom:8px;flex-wrap:nowrap}.semtabs .tab{flex:1;padding:8px 12px;white-space:nowrap}.semtabs .tab[aria-pressed=true]{background:var(--gold);color:#0a2a35}
+.semcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:22px auto 6px}
+.semcards button{cursor:pointer;border:2px solid rgba(233,217,160,.45);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:16px 10px;font-family:Tajawal,sans-serif;display:flex;flex-direction:column;gap:4px;align-items:center;transition:.2s}
+.semcards button b{font-size:clamp(16px,4.2vw,21px);font-weight:800}.semcards button span{font-size:14px;opacity:.8}
+.semcards button[aria-pressed=true]{background:var(--gold);color:#0a2a35;border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.semcards button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.subj{grid-column:1/-1;margin:18px 0 0;padding:10px 16px;border-radius:12px;color:#fff;font:800 22px Tajawal,sans-serif}
+.subj:first-child{margin-top:0}.subj-science{background:var(--sci)}.subj-math{background:var(--math)}.subj-arabic{background:var(--ar)}.subj-social{background:var(--soc)}
 .soon{grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--paper);border:1px dashed var(--line);border-radius:18px;font:800 18px Tajawal,sans-serif;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px;margin-top:30px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 0 var(--line);transition:transform .25s,box-shadow .25s}
@@ -201,6 +208,10 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
   <span class="kick">العلوم والرياضيات ولغتي والدراسات الاجتماعية · <span class="semName">الفصل الدراسي الأول</span></span>
   <h1>الكتاب التفاعلي</h1>
   <p>كتبٌ تُقلَّب كالكتاب الورقي، وفي كل درسٍ شرحٌ تفاعلي وتمارين وألعاب ومجسّمات — من الصف الأول الابتدائي إلى الثالث المتوسط.</p>
+  <div class="semcards" role="group" aria-label="اختر الفصل الدراسي">
+    <button data-sem="1" aria-pressed="true"><b>الفصل الدراسي الأول</b><span>الجزء الأول</span></button>
+    <button data-sem="2" aria-pressed="false"><b>الفصل الدراسي الثاني</b><span>الجزء الثاني</span></button>
+  </div>
   <div class="cta">
     <a class="btn gold" href="#books"><svg><use href="#i-open"/></svg>تصفّح الكتب</a>
     <a class="btn ghost" href="#video">شاهد المزايا</a>
@@ -211,7 +222,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
     <span class="lgo">ادخل المعمل ←</span>
   </a>
   <ul class="stats">
-    <li><b>٢٤</b><span>كتابًا تفاعليًّا</span></li>
+    <li><b>٤٥</b><span>كتابًا تفاعليًّا</span></li>
     <li><b>٦</b><span>صفوف دراسية</span></li>
     <li><b>٣</b><span>طرق للوصول</span></li>
     <li><b>١٠٠٪</b><span>يعمل دون إنترنت</span></li>
@@ -369,22 +380,41 @@ for(let g=7;g<=9;g++){
     off:`https://github.com/Falkalil/science-mid/raw/main/grade${g}/download/science${g}-offline.zip`,
     gh:`https://github.com/Falkalil/science-mid/tree/main/grade${g}`});
 }
+for(let g=1;g<=6;g++){
+  books.push({sem:2,s:'science',g,name:'العلوم',url:`https://falkalil.github.io/science-s2/grade${g}-s2/`,
+    file:`https://github.com/Falkalil/science-s2/raw/downloads/science${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
+    off:`https://github.com/Falkalil/science-s2/raw/downloads/science${g}-s2-offline.zip`});
+  books.push({sem:2,s:'math',g,name:'الرياضيات',url:`https://falkalil.github.io/math-s2/grade${g}-s2/`,
+    file:`https://github.com/Falkalil/math-s2/raw/main/download/math${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
+    off:`https://github.com/Falkalil/math-s2/raw/main/download/math${g}-s2-offline.zip`});
+  books.push({sem:2,s:'arabic',g,name:g>=4?'لغتي الجميلة':'لغتي',url:`https://falkalil.github.io/arabic-s2/grade${g}-s2/`,
+    file:`https://github.com/Falkalil/arabic-s2/raw/downloads/arabic${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
+    off:`https://github.com/Falkalil/arabic-s2/raw/downloads/arabic${g}-s2-offline.zip`});
+}
+for(let g=4;g<=6;g++){
+  books.push({sem:2,s:'social',g,name:'الدراسات الاجتماعية',url:`https://falkalil.github.io/social/grade${g}-s2/`,
+    file:`https://github.com/Falkalil/social/raw/downloads/download/social${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
+    off:`https://github.com/Falkalil/social/raw/downloads/download/social${g}-s2-offline.zip`});
+}
+books.forEach(b=>{b.sem=b.sem||1;b.k=b.s+b.g+(b.sem===2?'-s2':'')});
 const SO={science:0,math:1,arabic:2,social:3};
-const shelfOrder=[...books].sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
-document.getElementById('shelf').innerHTML=shelfOrder.map(b=>`<a href="#books" title="${b.name} – الصف ${G[b.g-1]}"><img src="covers/${b.s}${b.g}.webp" alt="غلاف ${b.name} الصف ${G[b.g-1]}"></a>`).join('');
+const SUBJ={science:'العلوم',math:'الرياضيات',arabic:'لغتي',social:'الدراسات الاجتماعية'};
+function paintShelf(){const shelfOrder=books.filter(b=>b.sem===sem).sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
+document.getElementById('shelf').innerHTML=shelfOrder.map(b=>`<a href="#books" title="${b.name} – الصف ${G[b.g-1]}"><img src="covers/${b.k}.webp" alt="غلاف ${b.name} الصف ${G[b.g-1]}"></a>`).join('')}
 const grid=document.getElementById('grid');
 const SN={1:'الفصل الدراسي الأول',2:'الفصل الدراسي الثاني'},PN={1:'الجزء الأول',2:'الجزء الثاني'};
-let sem=1,curF='all';
+let sem=1,curF='all';paintShelf();
 function render(f){curF=f;
-  const list=books.filter(b=>(b.sem||1)===sem&&(f==='all'||b.s===f));
+  const list=books.filter(b=>b.sem===sem&&(f==='all'||b.s===f));
   if(!list.length){grid.innerHTML=`<div class="soon">كتب ${SN[sem]} قريبًا بإذن الله</div>`;return}
-  grid.innerHTML=list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>`
+  let last='';
+  grid.innerHTML=list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>(b.s!==last?(last=b.s,`<h3 class="subj subj-${b.s}">${SUBJ[b.s]}</h3>`):'')+`
   <article class="card">
-    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><img loading="lazy" src="covers/${b.s}${b.g}.webp" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':'ar'})">${b.name}</span></a>
-    <h3>${b.name} — الصف ${G[b.g-1]}<small>${SN[b.sem||1]} · ${PN[b.sem||1]}</small></h3>
+    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><img loading="lazy" src="covers/${b.k}.webp" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':'ar'})">${b.name}</span></a>
+    <h3>${b.name} — الصف ${G[b.g-1]}<small>${SN[b.sem]} · ${PN[b.sem]}</small></h3>
     <div class="dl">
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
-      <a href="${b.file}" target="_blank" rel="noopener" data-dl="${b.s}${b.g}"><svg><use href="#${b.icon}"/></svg>${b.fileLbl}<span class="n" data-n="${b.s}${b.g}"></span></a>
+      <a href="${b.file}" target="_blank" rel="noopener" data-dl="${b.k}"><svg><use href="#${b.icon}"/></svg>${b.fileLbl}<span class="n" data-n="${b.k}"></span></a>
       <a class="ios" href="${b.url}" data-ios="${books.indexOf(b)}"><svg><use href="#i-apple"/></svg>آيفون</a>
       ${b.off?`<a href="${b.off}" target="_blank" rel="noopener" title="ملف واحد يُفتح في المتصفح دون إنترنت بعد فك الضغط"><svg><use href="#i-open"/></svg>دون إنترنت</a>`:''}
       ${b.lab?`<a class="lab" href="${b.lab}" target="_blank" rel="noopener"><svg><use href="#i-lab"/></svg>المعمل الافتراضي</a>`:''}
@@ -393,8 +423,8 @@ function render(f){curF=f;
 }
 function setSem(n){sem=n;document.querySelectorAll('[data-sem]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sem===n));
   document.querySelectorAll('.semName').forEach(e=>e.textContent=SN[n]);try{localStorage.setItem('book-sem',n)}catch(e){}
-  render(curF);if(typeof paintBooks==='function')paintBooks()}
-document.querySelectorAll('[data-sem]').forEach(t=>t.addEventListener('click',()=>setSem(+t.dataset.sem)));
+  render(curF);paintShelf();if(typeof paintBooks==='function')paintBooks()}
+document.querySelectorAll('[data-sem]').forEach(t=>t.addEventListener('click',()=>{setSem(+t.dataset.sem);if(t.closest('.semcards'))document.getElementById('books').scrollIntoView({behavior:'smooth'})}));
 render('all');
 document.querySelectorAll('[data-f]').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===t));render(t.dataset.f);paintBooks()}));
@@ -426,14 +456,14 @@ hit('downloads',false).then(n=>{document.getElementById('cDownloads').textConten
 const perBook={};
 function paintBooks(){document.querySelectorAll('[data-n]').forEach(e=>{const v=perBook[e.dataset.n];e.textContent=v?' ('+fmt(v)+')':''})}
 try{const sv=+localStorage.getItem('book-sem');if(sv===2)setSem(2)}catch(e){}
-books.forEach(b=>{const k=b.s+b.g;hit('dl-'+k,false).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{})});
+books.forEach(b=>{const k=b.k;hit('dl-'+k,false).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{})});
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-dl]');if(!a)return;const k=a.dataset.dl;
   hit('dl-'+k,true).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{});
   hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{});});
 const iosd=document.getElementById('iosd');let iosB=null;
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-ios]');if(!a)return;e.preventDefault();iosB=books[+a.dataset.ios];
   document.getElementById('iosT').textContent=iosB.name+' — الصف '+G[iosB.g-1];
-  const im=document.getElementById('iosImg');im.src='covers/'+iosB.s+iosB.g+'.webp';
+  const im=document.getElementById('iosImg');im.src='covers/'+iosB.k+'.webp';
   document.getElementById('iosGo').href=iosB.url;document.getElementById('iosCp').textContent='نسخ الرابط';
   if(iosd.showModal)iosd.showModal();else location.href=iosB.url});
 document.getElementById('iosX').addEventListener('click',()=>iosd.close());
