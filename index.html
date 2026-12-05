@@ -231,9 +231,9 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
     <a class="btn ghost" href="#video">شاهد المزايا</a>
   </div>
   <div class="labhero" role="group" aria-label="المعمل الافتراضي للعلوم">
-    <a class="lic" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0c5"/><stop offset="1" stop-color="#0da9a6"/></linearGradient></defs><path d="M24 6h16M27 6v16L12 48a5 5 0 0 0 4.4 7.5h31.2A5 5 0 0 0 52 48L37 22V6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 38h27l5.3 9.4a3.4 3.4 0 0 1-3 5.1H16.2a3.4 3.4 0 0 1-3-5.1Z" fill="url(#lq)"/><circle cx="28" cy="45" r="2.6" fill="#fff" opacity=".8"/><circle cx="37" cy="42" r="1.8" fill="#fff" opacity=".7"/><circle cx="33" cy="32" r="1.6" fill="#e9d9a0"/><circle cx="30" cy="26" r="1.1" fill="#e9d9a0"/></svg></a>
-    <a class="ltx" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener"><small>جديد</small><b>المعمل الافتراضي للعلوم</b><span>٧١ تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الصف الأول إلى السادس</span></a>
-    <div class="lact"><a class="lgo" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a><a class="lmini" id="labApk" href="https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk" target="_blank" rel="noopener">🤖 تطبيق المعمل (APK)</a></div>
+    <a class="lic" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0c5"/><stop offset="1" stop-color="#0da9a6"/></linearGradient></defs><path d="M24 6h16M27 6v16L12 48a5 5 0 0 0 4.4 7.5h31.2A5 5 0 0 0 52 48L37 22V6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 38h27l5.3 9.4a3.4 3.4 0 0 1-3 5.1H16.2a3.4 3.4 0 0 1-3-5.1Z" fill="url(#lq)"/><circle cx="28" cy="45" r="2.6" fill="#fff" opacity=".8"/><circle cx="37" cy="42" r="1.8" fill="#fff" opacity=".7"/><circle cx="33" cy="32" r="1.6" fill="#e9d9a0"/><circle cx="30" cy="26" r="1.1" fill="#e9d9a0"/></svg></a>
+    <a class="ltx" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener"><small>جديد</small><b>المعمل الافتراضي للعلوم</b><em class="labS" style="font-style:normal;font-size:14px;color:var(--gold);font-weight:800">الفصل الدراسي الأول</em><span><i class="labN" style="font-style:normal">٧١</i> تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الصف الأول إلى السادس</span></a>
+    <div class="lact"><a class="lgo" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a><a class="lmini" id="labApk" data-lab-apk href="https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk" target="_blank" rel="noopener">🤖 تطبيق المعمل (APK)</a></div>
   </div>
   <ul class="stats">
     <li><b>٤٥</b><span>كتابًا تفاعليًّا</span></li>
@@ -406,7 +406,8 @@ for(let g=7;g<=9;g++){
 for(let g=1;g<=6;g++){
   books.push({sem:2,s:'science',g,name:'العلوم',url:`https://falkalil.github.io/science-s2/grade${g}-s2/`,
     file:`https://github.com/Falkalil/science-s2/raw/downloads/science${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
-    off:`https://github.com/Falkalil/science-s2/raw/downloads/science${g}-s2-offline.zip`});
+    off:`https://github.com/Falkalil/science-s2/raw/downloads/science${g}-s2-offline.zip`,
+    lab:`https://falkalil.github.io/science-s2/lab/grade${g}/`});
   books.push({sem:2,s:'math',g,name:'الرياضيات',url:`https://falkalil.github.io/math-s2/grade${g}-s2/`,
     file:`https://github.com/Falkalil/math-s2/raw/main/download/math${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
     off:`https://github.com/Falkalil/math-s2/raw/main/download/math${g}-s2-offline.zip`});
@@ -446,7 +447,10 @@ function render(f){curF=f;
 }
 function setSem(n){sem=n;document.querySelectorAll('[data-sem]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sem===n));
   document.querySelectorAll('.semName').forEach(e=>e.textContent=SN[n]);try{localStorage.setItem('book-sem',n)}catch(e){}
-  render(curF);paintShelf();if(typeof paintBooks==='function')paintBooks()}
+  render(curF);paintShelf();if(typeof paintBooks==='function')paintBooks();paintLab(n)}
+const LAB={1:{u:'https://falkalil.github.io/science5/lab/',apk:'https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk',n:'٧١',k:'dl-lab'},2:{u:'https://falkalil.github.io/science-s2/lab/',apk:'https://github.com/Falkalil/science-s2/raw/downloads/sciencelab-s2.apk',n:'٧٢',k:'dl-lab-s2'}};
+function paintLab(n){const L=LAB[n];document.querySelectorAll('[data-lab]').forEach(a=>a.href=L.u);document.querySelectorAll('[data-lab-apk]').forEach(a=>a.href=L.apk);
+  document.querySelectorAll('.labN').forEach(e=>e.textContent=L.n);document.querySelectorAll('.labS').forEach(e=>e.textContent=SN[n]);}
 document.querySelectorAll('[data-sem]').forEach(t=>t.addEventListener('click',()=>{setSem(+t.dataset.sem);if(t.closest('.semcards'))document.getElementById('books').scrollIntoView({behavior:'smooth'})}));
 render('all');
 document.querySelectorAll('[data-f]').forEach(t=>t.addEventListener('click',()=>{
@@ -480,7 +484,7 @@ const perBook={};
 function paintBooks(){document.querySelectorAll('[data-n]').forEach(e=>{const v=perBook[e.dataset.n];e.textContent=v?' ('+fmt(v)+')':''})}
 try{const sv=+localStorage.getItem('book-sem');if(sv===2)setSem(2)}catch(e){}
 books.forEach(b=>{const k=b.k;hit('dl-'+k,false).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{})});
-document.getElementById('labApk').addEventListener('click',()=>{hit('dl-lab',true).catch(()=>{});hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{})});
+document.getElementById('labApk').addEventListener('click',()=>{hit(LAB[sem].k,true).catch(()=>{});hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{})});
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-dl]');if(!a)return;const k=a.dataset.dl;
   hit('dl-'+k,true).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{});
   hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{});});
