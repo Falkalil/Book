@@ -153,10 +153,10 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
 .labhero .ltx small{align-self:flex-start;background:var(--gold);color:var(--teal);font-weight:800;font-size:12.5px;padding:2px 10px;border-radius:99px}
 .labhero .ltx b{font-size:clamp(22px,3.2vw,30px);font-weight:800}
 .labhero .ltx span{font-size:15px;opacity:.88}
-.labhero .lgo{flex:none;background:var(--gold);color:var(--teal);font-weight:800;padding:12px 18px;border-radius:12px}
-@media(max-width:560px){.labhero{flex-wrap:wrap;justify-content:center;text-align:center}.labhero .ltx{align-items:center}.labhero .ltx small{align-self:center}.labhero .lgo{width:100%;text-align:center}}
-.labrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 0;max-width:92vw}.labinst{display:block;max-width:92vw;padding:9px 16px;border-radius:99px;border:1px solid rgba(233,217,160,.55);color:var(--gold);font-weight:800;font-size:14.5px;text-decoration:none;text-align:center}
-.labinst:hover{background:rgba(233,217,160,.12)}
+.labhero a{color:inherit;text-decoration:none}.labhero .lact{flex:none;display:flex;flex-direction:column;gap:7px;align-items:stretch}
+.labhero .lmini{display:block;text-align:center;padding:7px 12px;border-radius:10px;border:1px solid rgba(233,217,160,.6);color:var(--gold);font-weight:800;font-size:13.5px}.labhero .lmini:hover{background:rgba(233,217,160,.14)}
+.labhero .lgo{text-align:center;background:var(--gold);color:var(--teal);font-weight:800;padding:12px 18px;border-radius:12px}
+@media(max-width:560px){.labhero{flex-wrap:wrap;justify-content:center;text-align:center}.labhero .ltx{align-items:center}.labhero .ltx small{align-self:center}.labhero .lact{width:100%}}
 .dl a.lab{background:linear-gradient(120deg,#0da9a6,#0f6b78);color:#fff;border-color:#0da9a6}
 .dl a.lab:hover{filter:brightness(1.1)}
 .dl a.ios{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
@@ -218,12 +218,11 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
     <a class="btn gold" href="#books"><svg><use href="#i-open"/></svg>تصفّح الكتب</a>
     <a class="btn ghost" href="#video">شاهد المزايا</a>
   </div>
-  <a class="labhero" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener" aria-label="المعمل الافتراضي للعلوم">
-    <span class="lic"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0c5"/><stop offset="1" stop-color="#0da9a6"/></linearGradient></defs><path d="M24 6h16M27 6v16L12 48a5 5 0 0 0 4.4 7.5h31.2A5 5 0 0 0 52 48L37 22V6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 38h27l5.3 9.4a3.4 3.4 0 0 1-3 5.1H16.2a3.4 3.4 0 0 1-3-5.1Z" fill="url(#lq)"/><circle cx="28" cy="45" r="2.6" fill="#fff" opacity=".8"/><circle cx="37" cy="42" r="1.8" fill="#fff" opacity=".7"/><circle cx="33" cy="32" r="1.6" fill="#e9d9a0"/><circle cx="30" cy="26" r="1.1" fill="#e9d9a0"/></svg></span>
-    <span class="ltx"><small>جديد</small><b>المعمل الافتراضي للعلوم</b><span>٧١ تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الصف الأول إلى السادس</span></span>
-    <span class="lgo">ادخل المعمل ←</span>
-  </a>
-  <div class="labrow"><a class="labinst" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل على جوالك أو حاسبك — يعمل دون إنترنت</a><a class="labinst" id="labApk" href="https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk" target="_blank" rel="noopener">🤖 تحميل تطبيق المعمل لأندرويد (APK)</a></div>
+  <div class="labhero" role="group" aria-label="المعمل الافتراضي للعلوم">
+    <a class="lic" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0c5"/><stop offset="1" stop-color="#0da9a6"/></linearGradient></defs><path d="M24 6h16M27 6v16L12 48a5 5 0 0 0 4.4 7.5h31.2A5 5 0 0 0 52 48L37 22V6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 38h27l5.3 9.4a3.4 3.4 0 0 1-3 5.1H16.2a3.4 3.4 0 0 1-3-5.1Z" fill="url(#lq)"/><circle cx="28" cy="45" r="2.6" fill="#fff" opacity=".8"/><circle cx="37" cy="42" r="1.8" fill="#fff" opacity=".7"/><circle cx="33" cy="32" r="1.6" fill="#e9d9a0"/><circle cx="30" cy="26" r="1.1" fill="#e9d9a0"/></svg></a>
+    <a class="ltx" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener"><small>جديد</small><b>المعمل الافتراضي للعلوم</b><span>٧١ تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الصف الأول إلى السادس</span></a>
+    <div class="lact"><a class="lgo" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a><a class="lmini" id="labApk" href="https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk" target="_blank" rel="noopener">🤖 تطبيق المعمل (APK)</a></div>
+  </div>
   <ul class="stats">
     <li><b>٤٥</b><span>كتابًا تفاعليًّا</span></li>
     <li><b>٦</b><span>صفوف دراسية</span></li>
