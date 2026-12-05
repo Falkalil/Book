@@ -155,7 +155,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
 .labhero .ltx span{font-size:15px;opacity:.88}
 .labhero .lgo{flex:none;background:var(--gold);color:var(--teal);font-weight:800;padding:12px 18px;border-radius:12px}
 @media(max-width:560px){.labhero{flex-wrap:wrap;justify-content:center;text-align:center}.labhero .ltx{align-items:center}.labhero .ltx small{align-self:center}.labhero .lgo{width:100%;text-align:center}}
-.labinst{display:block;width:max-content;max-width:92vw;margin:10px auto 0;padding:9px 16px;border-radius:99px;border:1px solid rgba(233,217,160,.55);color:var(--gold);font-weight:800;font-size:14.5px;text-decoration:none;text-align:center}
+.labrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 0;max-width:92vw}.labinst{display:block;max-width:92vw;padding:9px 16px;border-radius:99px;border:1px solid rgba(233,217,160,.55);color:var(--gold);font-weight:800;font-size:14.5px;text-decoration:none;text-align:center}
 .labinst:hover{background:rgba(233,217,160,.12)}
 .dl a.lab{background:linear-gradient(120deg,#0da9a6,#0f6b78);color:#fff;border-color:#0da9a6}
 .dl a.lab:hover{filter:brightness(1.1)}
@@ -223,7 +223,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
     <span class="ltx"><small>جديد</small><b>المعمل الافتراضي للعلوم</b><span>٧١ تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الصف الأول إلى السادس</span></span>
     <span class="lgo">ادخل المعمل ←</span>
   </a>
-  <a class="labinst" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل على جوالك أو حاسبك واستخدمه دون إنترنت</a>
+  <div class="labrow"><a class="labinst" href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل على جوالك أو حاسبك — يعمل دون إنترنت</a><a class="labinst" id="labApk" href="https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk" target="_blank" rel="noopener">🤖 تحميل تطبيق المعمل لأندرويد (APK)</a></div>
   <ul class="stats">
     <li><b>٤٥</b><span>كتابًا تفاعليًّا</span></li>
     <li><b>٦</b><span>صفوف دراسية</span></li>
@@ -468,6 +468,7 @@ const perBook={};
 function paintBooks(){document.querySelectorAll('[data-n]').forEach(e=>{const v=perBook[e.dataset.n];e.textContent=v?' ('+fmt(v)+')':''})}
 try{const sv=+localStorage.getItem('book-sem');if(sv===2)setSem(2)}catch(e){}
 books.forEach(b=>{const k=b.k;hit('dl-'+k,false).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{})});
+document.getElementById('labApk').addEventListener('click',()=>{hit('dl-lab',true).catch(()=>{});hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{})});
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-dl]');if(!a)return;const k=a.dataset.dl;
   hit('dl-'+k,true).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{});
   hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{});});
