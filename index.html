@@ -389,7 +389,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
 <a class="float" href="https://wa.me/966509230447" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg style="color:#fff"><use href="#i-wa"/></svg></a>
 
 <script>
-{
+(function(){
 const G=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','الأول المتوسط','الثاني المتوسط','الثالث المتوسط'];
 const books=[];
 for(let g=1;g<=6;g++){
@@ -525,7 +525,7 @@ document.getElementById('iosCp').addEventListener('click',async e=>{const t=e.cu
   try{await navigator.clipboard.writeText(iosB.url);t.textContent='تم النسخ ✓'}catch(_){t.textContent=iosB.url}});
 document.querySelectorAll('[data-p]').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('[data-p]').forEach(x=>{const on=x===t;x.setAttribute('aria-pressed',on);x.setAttribute('aria-selected',on);document.getElementById(x.dataset.p).hidden=!on})}));
-}
+})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
