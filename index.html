@@ -38,13 +38,15 @@
    COLOUR and TYPE: deep MOE teal ground, warm wood + paper support, gold accent; Tajawal 500/700/800
    LAYOUT: nav, shelf hero, books grid with subject filter, video, features, install tabs, footer */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f1e7,#0b1d24);--paper:light-dark(#fffdf8,#12303a);--ink:light-dark(#14262d,#eef3f1);--mute:light-dark(#5b6b70,#9fb4b5);
---teal:#0f3a4a;--teal2:#167a7f;--mint:#0da9a6;--gold:#e9d9a0;--wood:#8a5a36;--line:light-dark(#e6dcc8,#1f4552);
+--bg:#f6f1e7;--paper:#fffdf8;--ink:#14262d;--mute:#5b6b70;--tipbg:#f7f0d9;
+--teal:#0f3a4a;--teal2:#167a7f;--mint:#0da9a6;--gold:#e9d9a0;--wood:#8a5a36;--line:#e6dcc8;
 --sci:#2f9e6e;--math:#2f7fbf;--ar:#8a3ab8;--soc:#b5832a;--eng:#c0392b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1d24;--paper:#12303a;--ink:#eef3f1;--mute:#9fb4b5;--line:#1f4552;--tipbg:#5d6b5e}}
+:root[data-theme=dark]{--bg:#0b1d24;--paper:#12303a;--ink:#eef3f1;--mute:#9fb4b5;--line:#1f4552;--tipbg:#5d6b5e}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px);font-weight:800}
@@ -53,7 +55,7 @@ h2{font-size:clamp(30px,4vw,44px);font-weight:800}
 .lead{color:var(--mute);max-width:62ch;margin:12px 0 0;font-size:17px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--teal) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav{position:sticky;top:0;z-index:20;background:rgba(15,58,74,.94);backdrop-filter:blur(8px);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none}
 .logo svg{width:38px;height:38px}
@@ -63,7 +65,7 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12);opacity:1
 
 /* hero */
 .hero{background:radial-gradient(900px 520px at 80% 0%,#1d6b78 0%,transparent 70%),linear-gradient(180deg,#0f3a4a,#0a2a35);color:#fff;padding:clamp(40px,6vw,76px) max(5vw,16px) 0;overflow:hidden;position:relative}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px);background-size:24px 24px;pointer-events:none}
+.hero:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px);background-size:24px 24px;pointer-events:none}
 .hero .wrap{position:relative;text-align:center}
 .kick{display:inline-block;background:rgba(233,217,160,.15);color:var(--gold);border:1px solid rgba(233,217,160,.4);padding:6px 16px;border-radius:40px;font-weight:700;font-size:15px}
 .hero h1{font-size:clamp(46px,8vw,92px);font-weight:800;margin:16px 0 10px;text-shadow:0 8px 30px rgba(0,0,0,.3)}
@@ -84,8 +86,8 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12);opacity:1
 .books img{display:block;width:100%;aspect-ratio:1152/1484;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:inset 4px 0 6px rgba(0,0,0,.15),0 10px 18px rgba(0,0,0,.45);background:#fff}
 .books a:hover,.books a:focus-visible{transform:translateY(-14px) rotate(-2deg)}
 .plank{height:26px;margin-top:-4px;background:linear-gradient(180deg,#b07a4c,#8a5a36 45%,#5f3b22);border-radius:4px;box-shadow:0 18px 30px rgba(0,0,0,.5);position:relative}
-.plank:after{content:"";position:absolute;inset:0 0 auto;height:4px;background:rgba(255,255,255,.25);border-radius:4px}
-.glow{position:absolute;inset:-40px 15% auto;height:160px;background:radial-gradient(closest-side,rgba(255,226,150,.35),transparent);pointer-events:none}
+.plank:after{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:rgba(255,255,255,.25);border-radius:4px}
+.glow{position:absolute;top:-40px;right:15%;left:15%;height:160px;background:radial-gradient(closest-side,rgba(255,226,150,.35),transparent);pointer-events:none}
 .hero .after{height:46px}
 
 /* library */
@@ -145,7 +147,7 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12);opacity:1
 .ivid video{flex:none;width:min(260px,42vw);aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 14px 30px rgba(0,0,0,.25)}
 .ivid b{display:block;font-size:clamp(18px,2.4vw,24px);font-weight:800;margin-bottom:6px}
 .ivid span{color:var(--mute);font-size:15px}
-.tip{margin:18px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--gold) 35%,var(--paper));font-size:15px}
+.tip{margin:18px 0 0;padding:12px 16px;border-radius:12px;background:var(--tipbg);font-size:15px}
 
 /* footer */
 footer{background:#0a2a35;color:#fff;text-align:center;padding:44px max(5vw,16px) 90px}
@@ -164,7 +166,7 @@ footer{background:#0a2a35;color:#fff;text-align:center;padding:44px max(5vw,16px
 footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
 .float{position:fixed;bottom:18px;left:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .float svg{width:32px;height:32px}
-.float:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #25d366;animation:ping 2.2s infinite}
+.float:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;border:3px solid #25d366;animation:ping 2.2s infinite}
 @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(max-width:820px){.vgrid{grid-template-columns:1fr}nav ul{display:none}}
@@ -205,6 +207,10 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
 .iosd .ft a,.iosd .ft button{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:11px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
 .iosd .ft a{background:var(--teal);color:#fff;border-color:var(--teal)}
 .iosd .ft .x{grid-column:1/-1;background:none}
+/* older Safari (iPadOS 14 and below): no aspect-ratio, so keep the cover box from collapsing */
+@supports not (aspect-ratio:1/1){.cover{height:0;padding-top:125%}.cover img{position:absolute;top:0;left:0}
+@media(max-width:600px){.card .cover{height:auto;padding-top:0}}}
+.oldios{grid-column:1/-1;background:#fff4d6;color:#5a3d00;border:1px solid #e9c46a;border-radius:14px;padding:12px 16px;font-size:15px;margin-top:22px}
 </style>
 </head>
 <body>
@@ -442,17 +448,18 @@ books.forEach(b=>{b.sem=b.sem||1;b.k=b.s+b.g+(b.sem===2?'-s2':'')});
 const SO={science:0,math:1,arabic:2,social:3,english:4};
 const SUBJ={science:'العلوم',math:'الرياضيات',arabic:'لغتي',social:'الدراسات الاجتماعية',english:'اللغة الإنجليزية'};
 function paintShelf(){const shelfOrder=books.filter(b=>b.sem===sem).sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
-document.getElementById('shelf').innerHTML=shelfOrder.map(b=>`<a href="#books" title="${b.name} – الصف ${G[b.g-1]}"><img src="covers/${b.k}.webp" alt="غلاف ${b.name} الصف ${G[b.g-1]}"></a>`).join('')}
+document.getElementById('shelf').innerHTML=shelfOrder.map(b=>`<a href="#books" title="${b.name} – الصف ${G[b.g-1]}"><picture><source type="image/webp" srcset="covers/${b.k}.webp"><img src="covers/${b.k}.jpg" alt="غلاف ${b.name} الصف ${G[b.g-1]}"></picture></a>`).join('')}
 const grid=document.getElementById('grid');
+let oldDev=false;try{new Function('var a;a||=1')}catch(e){oldDev=true}
 const SN={1:'الفصل الدراسي الأول',2:'الفصل الدراسي الثاني'},PN={1:'الجزء الأول',2:'الجزء الثاني'};
 let sem=1,curF='all';paintShelf();
 function render(f){curF=f;
   const list=books.filter(b=>b.sem===sem&&(f==='all'||b.s===f));
   if(!list.length){grid.innerHTML=`<div class="soon">كتب ${SN[sem]} قريبًا بإذن الله</div>`;return}
   let last='';
-  grid.innerHTML=list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>(b.s!==last?(last=b.s,`<h3 class="subj subj-${b.s}">${SUBJ[b.s]}</h3>`):'')+`
+  grid.innerHTML=(oldDev?'<div class="oldios"><b>تنبيه:</b> نظام جهازك قديم، والكتب التفاعلية تحتاج iPadOS / iOS 14 أو أحدث. حدّث الجهاز من الإعدادات ← عام ← تحديث البرنامج، أو افتح الكتب من جهاز آخر.</div>':'')+list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>(b.s!==last?(last=b.s,`<h3 class="subj subj-${b.s}">${SUBJ[b.s]}</h3>`):'')+`
   <article class="card">
-    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><img loading="lazy" src="covers/${b.k}.webp" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':b.s==='english'?'eng':'ar'})">${b.name}</span></a>
+    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="covers/${b.k}.webp"><img loading="lazy" src="covers/${b.k}.jpg" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"></picture><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':b.s==='english'?'eng':'ar'})">${b.name}</span></a>
     <h3>${b.name} — الصف ${G[b.g-1]}<small>${SN[b.sem]} · ${PN[b.sem]}</small></h3>
     <div class="dl">
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
@@ -486,12 +493,12 @@ async function abacus(k,up){
   const url=AB+(up?'hit/':'get/')+NS+'/'+k;
   try{const r=await fetch(url,{cache:'no-store'});
     if(r.status===404)return 0;
-    if(r.ok){const j=await r.json();return j.value??0}
+    if(r.ok){const j=await r.json();return j.value!=null?j.value:0}
   }catch(e){}
   try{const j=await jsonp(url);if(j&&typeof j.value==='number')return j.value}catch(e){}
   if(!up)return 0;throw 0}
 async function counterapi(k,up){const r=await fetch('https://api.counterapi.dev/v1/'+NS+'/'+k+(up?'/up':'/'),{cache:'no-store'});
-  if(!r.ok)throw 0;const j=await r.json();return j.count??0}
+  if(!r.ok)throw 0;const j=await r.json();return j.count!=null?j.count:0}
 const hit=(k,up)=>abacus(k,up).catch(()=>counterapi(k,up));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const today=new Date().toISOString().slice(0,10);
@@ -509,7 +516,7 @@ grid.addEventListener('click',e=>{const a=e.target.closest('[data-dl]');if(!a)re
 const iosd=document.getElementById('iosd');let iosB=null;
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-ios]');if(!a)return;e.preventDefault();iosB=books[+a.dataset.ios];
   document.getElementById('iosT').textContent=iosB.name+' — الصف '+G[iosB.g-1];
-  const im=document.getElementById('iosImg');im.src='covers/'+iosB.k+'.webp';
+  const im=document.getElementById('iosImg');im.src='covers/'+iosB.k+'.jpg';
   document.getElementById('iosGo').href=iosB.url;document.getElementById('iosCp').textContent='نسخ الرابط';
   if(iosd.showModal)iosd.showModal();else location.href=iosB.url});
 document.getElementById('iosX').addEventListener('click',()=>iosd.close());
