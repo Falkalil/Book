@@ -401,17 +401,17 @@ for(let g=1;g<=6;g++){
   const mp=g===6?'':'grade'+g+'/';
   books.push({s:'math',g,name:'الرياضيات',url:`https://falkalil.github.io/math/${mp}`,
     file:`https://github.com/Falkalil/math/raw/main/download/math${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
-    off:`https://github.com/Falkalil/math/raw/main/download/math${g}-offline.zip`,
+    off:`https://github.com/Falkalil/math/raw/main/download/math${g}-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/math/tree/main/${g===6?'':'grade'+g}`});
   books.push({s:'arabic',g,name:g>=4?'لغتي الجميلة':'لغتي',url:`https://falkalil.github.io/arabic/grade${g}/`,
     file:`https://github.com/Falkalil/arabic/raw/main/download/arabic${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
-    off:`https://github.com/Falkalil/arabic/raw/main/download/arabic${g}-offline.zip`,
+    off:`https://github.com/Falkalil/arabic/raw/main/download/arabic${g}-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/arabic/tree/main/grade${g}`});
 }
 for(let g=4;g<=6;g++){
   books.push({s:'social',g,name:'الدراسات الاجتماعية',url:`https://falkalil.github.io/social/grade${g}/`,
     file:`https://github.com/Falkalil/social/raw/main/download/social${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
-    off:`https://github.com/Falkalil/social/raw/main/download/social${g}-offline.zip`,
+    off:`https://github.com/Falkalil/social/raw/main/download/social${g}-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/social/tree/main/grade${g}`});
 }
 for(let g=1;g<=6;g++){
@@ -434,15 +434,15 @@ for(let g=1;g<=6;g++){
     lab:`https://falkalil.github.io/science-s2/lab/grade${g}/`});
   books.push({sem:2,s:'math',g,name:'الرياضيات',url:`https://falkalil.github.io/math-s2/grade${g}-s2/`,
     file:`https://github.com/Falkalil/math-s2/raw/main/download/math${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
-    off:`https://github.com/Falkalil/math-s2/raw/main/download/math${g}-s2-offline.zip`});
+    off:`https://github.com/Falkalil/math-s2/raw/main/download/math${g}-s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت'});
   books.push({sem:2,s:'arabic',g,name:g>=4?'لغتي الجميلة':'لغتي',url:`https://falkalil.github.io/arabic-s2/grade${g}-s2/`,
     file:`https://github.com/Falkalil/arabic-s2/raw/downloads/arabic${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
-    off:`https://github.com/Falkalil/arabic-s2/raw/downloads/arabic${g}-s2-offline.zip`});
+    off:`https://github.com/Falkalil/arabic-s2/raw/downloads/arabic${g}-s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت'});
 }
 for(let g=4;g<=6;g++){
   books.push({sem:2,s:'social',g,name:'الدراسات الاجتماعية',url:`https://falkalil.github.io/social/grade${g}-s2/`,
     file:`https://github.com/Falkalil/social/raw/downloads/download/social${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
-    off:`https://github.com/Falkalil/social/raw/downloads/download/social${g}-s2-offline.zip`});
+    off:`https://github.com/Falkalil/social/raw/downloads/download/social${g}-s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت'});
 }
 for(let g=1;g<=3;g++){
   books.push({sem:2,s:'english',g,name:'We Can! '+g,url:`https://falkalil.github.io/english-s2/grade${g}-s2/`,
@@ -477,7 +477,7 @@ function render(f){curF=f;
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
       <a href="${b.file}" target="_blank" rel="noopener" data-dl="${b.k}"><svg><use href="#${b.icon}"/></svg>${b.fileLbl}<span class="n" data-n="${b.k}"></span></a>
       <a class="ios" href="${b.url}" data-ios="${books.indexOf(b)}"><svg><use href="#i-apple"/></svg>آيفون</a>
-      ${b.off?`<a href="${b.off}" target="_blank" rel="noopener" title="${b.offT||'ملف واحد يُفتح في المتصفح دون إنترنت بعد فك الضغط'}"><svg><use href="#i-open"/></svg>دون إنترنت</a>`:''}
+      ${b.off?`<a class="offdl" href="${b.off}" target="_blank" rel="noopener" title="${b.offT||'ملف واحد يُفتح في المتصفح دون إنترنت بعد فك الضغط'}"><svg><use href="#i-open"/></svg>دون إنترنت</a>`:''}
       ${b.lab?`<a class="lab" href="${b.lab}" target="_blank" rel="noopener"><svg><use href="#i-lab"/></svg>المعمل الافتراضي</a>`:''}
     </div>
   </article>`).join('');
@@ -540,5 +540,33 @@ document.querySelectorAll('[data-p]').forEach(t=>t.addEventListener('click',()=>
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>
+/* تنزيل ملف «دون إنترنت» كملف حقيقي بدل عرضه نصًّا (GitHub raw يرسل HTML كنص) */
+(function(){
+  function rawUrl(u){var m=u.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/raw\/(.+)$/);return m?'https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3]:u;}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.offdl');
+    if(!a||!/\.html$/i.test(a.href)||!window.fetch||!window.Blob)return;
+    e.preventDefault();
+    if(a.dataset.busy)return;a.dataset.busy='1';
+    var label=a.lastChild,orig=label.textContent,name=a.href.split('/').pop();
+    label.textContent=' جارٍ التنزيل…';
+    fetch(rawUrl(a.href)).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      var total=+r.headers.get('content-length')||0;
+      if(!r.body||!r.body.getReader||!total)return r.blob();
+      var rd=r.body.getReader(),got=0,parts=[];
+      function pump(){return rd.read().then(function(x){if(x.done)return new Blob(parts);parts.push(x.value);got+=x.value.length;label.textContent=' '+Math.round(got*100/total)+'٪';return pump();});}
+      return pump();
+    }).then(function(b){
+      var url=URL.createObjectURL(new Blob([b],{type:'text/html'}));
+      var t=document.createElement('a');t.href=url;t.download=name;document.body.appendChild(t);t.click();t.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},60000);
+      label.textContent=orig;
+    }).catch(function(){label.textContent=orig;location.href=a.href;})
+    .then(function(){delete a.dataset.busy;});
+  });
+})();
+</script>
 </body>
 </html>
