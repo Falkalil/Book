@@ -439,6 +439,11 @@ for(let g=7;g<=9;g++){
     off:`https://github.com/Falkalil/arabic-mid/raw/main/download/lughati-${g}m-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/arabic-mid/tree/main/grade${g}`});
 }
+for(let g=7;g<=9;g++){
+  books.push({s:'english',g,name:'Super Goal '+(g-6),url:`https://falkalil.github.io/english/supergoal${g-6}/`,
+    off:`https://github.com/Falkalil/english/raw/downloads/supergoal${g-6}-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
+    gh:`https://github.com/Falkalil/english/tree/main/supergoal${g-6}`});
+}
 for(let g=1;g<=6;g++){
   books.push({sem:2,s:'science',g,name:'العلوم',url:`https://falkalil.github.io/science-s2/grade${g}-s2/`,
     file:`https://github.com/Falkalil/science-s2/raw/downloads/science${g}-s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
