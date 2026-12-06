@@ -456,6 +456,9 @@ for(let g=4;g<=5;g++){
     off:`https://github.com/Falkalil/english-s2/raw/downloads/english${g}s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/english-s2/tree/main/grade${g}-s2`});
 }
+books.push({sem:2,s:'english',g:6,name:'Top Goal 3',url:`https://falkalil.github.io/english-s2/grade6-s2/`,
+    off:`https://github.com/Falkalil/english-s2/raw/downloads/english6s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
+    gh:`https://github.com/Falkalil/english-s2/tree/main/grade6-s2`});
 books.forEach(b=>{b.sem=b.sem||1;b.k=b.s+b.g+(b.sem===2?'-s2':'')});
 const SO={science:0,math:1,arabic:2,social:3,english:4};
 const SUBJ={science:'العلوم',math:'الرياضيات',arabic:'لغتي',social:'الدراسات الاجتماعية',english:'اللغة الإنجليزية'};
@@ -475,7 +478,7 @@ function render(f){curF=f;
     <h3>${b.name} — الصف ${G[b.g-1]}<small>${SN[b.sem]} · ${PN[b.sem]}</small></h3>
     <div class="dl">
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
-      <a href="${b.file}" target="_blank" rel="noopener" data-dl="${b.k}"><svg><use href="#${b.icon}"/></svg>${b.fileLbl}<span class="n" data-n="${b.k}"></span></a>
+      ${b.file?`<a href="${b.file}" target="_blank" rel="noopener" data-dl="${b.k}"><svg><use href="#${b.icon}"/></svg>${b.fileLbl}<span class="n" data-n="${b.k}"></span></a>`:''}
       <a class="ios" href="${b.url}" data-ios="${books.indexOf(b)}"><svg><use href="#i-apple"/></svg>آيفون</a>
       ${b.off?`<a class="offdl" href="${b.off}" target="_blank" rel="noopener" title="${b.offT||'ملف واحد يُفتح في المتصفح دون إنترنت بعد فك الضغط'}"><svg><use href="#i-open"/></svg>دون إنترنت</a>`:''}
       ${b.lab?`<a class="lab" href="${b.lab}" target="_blank" rel="noopener"><svg><use href="#i-lab"/></svg>المعمل الافتراضي</a>`:''}
