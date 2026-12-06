@@ -450,6 +450,12 @@ for(let g=1;g<=3;g++){
     off:`https://github.com/Falkalil/english-s2/raw/downloads/english${g}s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/english-s2/tree/main/grade${g}-s2`});
 }
+for(let g=4;g<=5;g++){
+  books.push({sem:2,s:'english',g,name:'Top Goal '+(g-3),url:`https://falkalil.github.io/english-s2/grade${g}-s2/`,
+    file:`https://github.com/Falkalil/english-s2/raw/downloads/english${g}s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
+    off:`https://github.com/Falkalil/english-s2/raw/downloads/english${g}s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
+    gh:`https://github.com/Falkalil/english-s2/tree/main/grade${g}-s2`});
+}
 books.forEach(b=>{b.sem=b.sem||1;b.k=b.s+b.g+(b.sem===2?'-s2':'')});
 const SO={science:0,math:1,arabic:2,social:3,english:4};
 const SUBJ={science:'العلوم',math:'الرياضيات',arabic:'لغتي',social:'الدراسات الاجتماعية',english:'اللغة الإنجليزية'};
