@@ -40,7 +40,7 @@
 :root{color-scheme:light dark;
 --bg:#f6f1e7;--paper:#fffdf8;--ink:#14262d;--mute:#5b6b70;--tipbg:#f7f0d9;
 --teal:#0f3a4a;--teal2:#167a7f;--mint:#0da9a6;--gold:#e9d9a0;--wood:#8a5a36;--line:#e6dcc8;
---sci:#2f9e6e;--math:#2f7fbf;--ar:#8a3ab8;--soc:#b5832a;--eng:#c0392b}
+--sci:#2f9e6e;--math:#2f7fbf;--ar:#8a3ab8;--soc:#b5832a;--eng:#c0392b;--isl:#1f7a5c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1d24;--paper:#12303a;--ink:#eef3f1;--mute:#9fb4b5;--line:#1f4552;--tipbg:#5d6b5e}}
 :root[data-theme=dark]{--bg:#0b1d24;--paper:#12303a;--ink:#eef3f1;--mute:#9fb4b5;--line:#1f4552;--tipbg:#5d6b5e}
@@ -102,7 +102,7 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12);opacity:1
 .semcards button[aria-pressed=true]{background:var(--gold);color:#0a2a35;border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .semcards button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .subj{grid-column:1/-1;margin:18px 0 0;padding:10px 16px;border-radius:12px;color:#fff;font:800 22px Tajawal,sans-serif}
-.subj:first-child{margin-top:0}.subj-science{background:var(--sci)}.subj-math{background:var(--math)}.subj-arabic{background:var(--ar)}.subj-social{background:var(--soc)}.subj-english{background:var(--eng)}
+.subj:first-child{margin-top:0}.subj-science{background:var(--sci)}.subj-math{background:var(--math)}.subj-arabic{background:var(--ar)}.subj-social{background:var(--soc)}.subj-english{background:var(--eng)}.subj-islamic{background:var(--isl)}
 .soon{grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--paper);border:1px dashed var(--line);border-radius:18px;font:800 18px Tajawal,sans-serif;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px;margin-top:30px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 0 var(--line);transition:transform .25s,box-shadow .25s}
@@ -291,6 +291,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
       <button class="tab" data-f="math" aria-pressed="false">الرياضيات</button>
       <button class="tab" data-f="arabic" aria-pressed="false">لغتي</button>
       <button class="tab" data-f="social" aria-pressed="false">الدراسات الاجتماعية</button>
+      <button class="tab" data-f="islamic" aria-pressed="false">الدراسات الإسلامية</button>
       <button class="tab" data-f="english" aria-pressed="false">اللغة الإنجليزية</button>
     </div>
     </div>
@@ -440,6 +441,12 @@ for(let g=7;g<=9;g++){
     gh:`https://github.com/Falkalil/arabic-mid/tree/main/grade${g}`});
 }
 for(let g=7;g<=9;g++){
+  books.push({s:'islamic',g,name:'الدراسات الإسلامية',url:`https://falkalil.github.io/islamic-mid/grade${g}/`,
+    file:`https://github.com/Falkalil/islamic-mid/raw/main/download/islamic${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
+    off:`https://github.com/Falkalil/islamic-mid/raw/main/download/islamic${g}-s1.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
+    gh:`https://github.com/Falkalil/islamic-mid/tree/main/grade${g}`});
+}
+for(let g=7;g<=9;g++){
   books.push({s:'english',g,name:'Super Goal '+(g-6),url:`https://falkalil.github.io/english-mid/supergoal${g-6}/`,
     file:`https://github.com/Falkalil/english-mid/raw/downloads/supergoal${g-6}.apk`,fileLbl:'تحميل APK',icon:'i-and',
     off:`https://github.com/Falkalil/english-mid/raw/downloads/supergoal${g-6}-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
@@ -479,8 +486,8 @@ books.push({sem:2,s:'english',g:6,name:'Top Goal 3',url:`https://falkalil.github
     off:`https://github.com/Falkalil/english-s2/raw/downloads/english6s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/english-s2/tree/main/grade6-s2`});
 books.forEach(b=>{b.sem=b.sem||1;b.k=b.s+b.g+(b.sem===2?'-s2':'')});
-const SO={science:0,math:1,arabic:2,social:3,english:4};
-const SUBJ={science:'العلوم',math:'الرياضيات',arabic:'لغتي',social:'الدراسات الاجتماعية',english:'اللغة الإنجليزية'};
+const SO={science:0,math:1,arabic:2,islamic:3,social:4,english:5};
+const SUBJ={science:'العلوم',math:'الرياضيات',arabic:'لغتي',social:'الدراسات الاجتماعية',islamic:'الدراسات الإسلامية',english:'اللغة الإنجليزية'};
 function paintShelf(){const shelfOrder=books.filter(b=>b.sem===sem).sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
 document.getElementById('shelf').innerHTML=shelfOrder.map(b=>`<a href="#books" title="${b.name} – الصف ${G[b.g-1]}"><picture><source type="image/webp" srcset="covers/${b.k}.webp"><img src="covers/${b.k}.jpg" alt="غلاف ${b.name} الصف ${G[b.g-1]}"></picture></a>`).join('')}
 const grid=document.getElementById('grid');
@@ -493,7 +500,7 @@ function render(f){curF=f;
   let last='';
   grid.innerHTML=(oldDev?'<div class="oldios"><b>تنبيه:</b> نظام جهازك قديم، والكتب التفاعلية تحتاج iPadOS / iOS 14 أو أحدث. حدّث الجهاز من الإعدادات ← عام ← تحديث البرنامج، أو افتح الكتب من جهاز آخر.</div>':'')+list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>(b.s!==last?(last=b.s,`<h3 class="subj subj-${b.s}">${SUBJ[b.s]}</h3>`):'')+`
   <article class="card">
-    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="covers/${b.k}.webp"><img loading="lazy" src="covers/${b.k}.jpg" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"></picture><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':b.s==='english'?'eng':'ar'})">${b.name}</span></a>
+    <a class="cover" href="${b.url}" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="covers/${b.k}.webp"><img loading="lazy" src="covers/${b.k}.jpg" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"></picture><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':b.s==='english'?'eng':b.s==='islamic'?'isl':'ar'})">${b.name}</span></a>
     <h3>${b.name} — الصف ${G[b.g-1]}<small>${SN[b.sem]} · ${PN[b.sem]}</small></h3>
     <div class="dl">
       <a class="main" href="${b.url}" target="_blank" rel="noopener"><svg><use href="#i-open"/></svg>رابط مباشر</a>
