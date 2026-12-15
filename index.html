@@ -189,6 +189,7 @@ footer small{display:block;opacity:.6;margin-top:16px;font-size:14px}
 .labhero .lmini{display:block;text-align:center;padding:7px 12px;border-radius:10px;border:1px solid rgba(233,217,160,.6);color:var(--gold);font-weight:800;font-size:13.5px}.labhero .lmini:hover{background:rgba(233,217,160,.14)}
 .labhero .lgo{text-align:center;background:var(--gold);color:var(--teal);font-weight:800;padding:12px 18px;border-radius:12px}
 @media(max-width:560px){.labhero{flex-wrap:wrap;justify-content:center;text-align:center}.labhero .ltx{align-items:center}.labhero .ltx small{align-self:center}.labhero .lact{width:100%}}
+.labhero.labmid{margin-top:12px;background:linear-gradient(120deg,rgba(36,82,158,.95),rgba(20,46,92,.95))}.labhero.labmid .lic{background:radial-gradient(circle at 35% 30%,#3d7bd9,#14305e)}
 .dl a.lab{background:linear-gradient(120deg,#0da9a6,#0f6b78);color:#fff;border-color:#0da9a6}
 .dl a.lab:hover{filter:brightness(1.1)}
 .dl a.ios{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
@@ -235,7 +236,8 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
   </a>
   <ul>
     <li><a href="#books">الكتب</a></li>
-    <li><a href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">المعمل الافتراضي</a></li>
+    <li><a href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">معمل الابتدائي</a></li>
+    <li><a href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">معمل المتوسط</a></li>
     <li><a href="#video">المزايا</a></li>
     <li><a href="#install">طريقة التثبيت</a></li>
     <li><a href="#contact">تواصل</a></li>
@@ -256,8 +258,13 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
   </div>
   <div class="labhero" role="group" aria-label="المعمل الافتراضي للعلوم">
     <a class="lic" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0c5"/><stop offset="1" stop-color="#0da9a6"/></linearGradient></defs><path d="M24 6h16M27 6v16L12 48a5 5 0 0 0 4.4 7.5h31.2A5 5 0 0 0 52 48L37 22V6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 38h27l5.3 9.4a3.4 3.4 0 0 1-3 5.1H16.2a3.4 3.4 0 0 1-3-5.1Z" fill="url(#lq)"/><circle cx="28" cy="45" r="2.6" fill="#fff" opacity=".8"/><circle cx="37" cy="42" r="1.8" fill="#fff" opacity=".7"/><circle cx="33" cy="32" r="1.6" fill="#e9d9a0"/><circle cx="30" cy="26" r="1.1" fill="#e9d9a0"/></svg></a>
-    <a class="ltx" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener"><small>جديد</small><b>المعمل الافتراضي للعلوم</b><em class="labS" style="font-style:normal;font-size:14px;color:var(--gold);font-weight:800">الفصل الدراسي الأول</em><span><i class="labN" style="font-style:normal">٧١</i> تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الصف الأول إلى السادس</span></a>
+    <a class="ltx" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener"><small>المرحلة الابتدائية</small><b>المعمل الافتراضي للعلوم</b><em class="labS" style="font-style:normal;font-size:14px;color:var(--gold);font-weight:800">الفصل الدراسي الأول</em><span><i class="labN" style="font-style:normal">٧١</i> تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الصف الأول إلى السادس</span></a>
     <div class="lact"><a class="lgo" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" data-lab href="https://falkalil.github.io/science5/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a><a class="lmini" id="labApk" data-lab-apk href="https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk" target="_blank" rel="noopener">🤖 تطبيق المعمل (APK)</a></div>
+  </div>
+  <div class="labhero labmid" role="group" aria-label="المعمل الافتراضي للعلوم — المرحلة المتوسطة">
+    <a class="lic" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lqm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#3d7bd9"/></linearGradient></defs><path d="M24 6h16M27 6v16L12 48a5 5 0 0 0 4.4 7.5h31.2A5 5 0 0 0 52 48L37 22V6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 38h27l5.3 9.4a3.4 3.4 0 0 1-3 5.1H16.2a3.4 3.4 0 0 1-3-5.1Z" fill="url(#lqm)"/><circle cx="28" cy="45" r="2.6" fill="#fff" opacity=".8"/><circle cx="37" cy="42" r="1.8" fill="#fff" opacity=".7"/><circle cx="33" cy="32" r="1.6" fill="#e9d9a0"/><circle cx="30" cy="26" r="1.1" fill="#e9d9a0"/></svg></a>
+    <a class="ltx" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener"><small>المرحلة المتوسطة · جديد</small><b>المعمل الافتراضي للعلوم</b><em class="labSm" style="font-style:normal;font-size:14px;color:var(--gold);font-weight:800">الفصل الدراسي الأول</em><span><i class="labNm" style="font-style:normal">٣٦</i> تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الأول إلى الثالث المتوسط</span></a>
+    <div class="lact"><a class="lgo" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a></div>
   </div>
   <ul class="stats">
     <li><b>٩٣</b><span>كتابًا تفاعليًّا</span></li>
@@ -426,7 +433,7 @@ for(let g=7;g<=9;g++){
   books.push({s:'science',g,name:'العلوم',url:`https://falkalil.github.io/science-mid/grade${g}/`,
     file:`https://github.com/Falkalil/science-mid/raw/main/grade${g}/download/science${g}.apk`,fileLbl:'تحميل APK',icon:'i-and',
     off:`https://github.com/Falkalil/science-mid/raw/main/grade${g}/download/science${g}-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
-    gh:`https://github.com/Falkalil/science-mid/tree/main/grade${g}`});
+    gh:`https://github.com/Falkalil/science-mid/tree/main/grade${g}`,lab:`https://falkalil.github.io/science-mid/lab/grade${g}/`});
 }
 for(let g=7;g<=9;g++){
   books.push({s:'math',g,name:'الرياضيات',url:`https://falkalil.github.io/math-mid/grade${g}/`,
@@ -518,7 +525,7 @@ for(let g=7;g<=9;g++){
   books.push({sem:2,s:'science',g,name:'العلوم',url:`https://falkalil.github.io/science-mid/grade${g}-s2/`,
     file:`https://github.com/Falkalil/science-mid/raw/main/grade${g}-s2/download/science${g}s2.apk`,fileLbl:'تحميل APK',icon:'i-and',
     off:`https://github.com/Falkalil/science-mid/raw/main/grade${g}-s2/download/science${g}s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
-    gh:`https://github.com/Falkalil/science-mid/tree/main/grade${g}-s2`});
+    gh:`https://github.com/Falkalil/science-mid/tree/main/grade${g}-s2`,lab:`https://falkalil.github.io/science-mid/lab/grade${g}-s2/`});
 }
 for(let g=7;g<=9;g++){
   books.push({sem:2,s:'arabic',g,name:'لغتي الخالدة',url:`https://falkalil.github.io/arabic-mid/grade${g}-s2/`,
@@ -573,7 +580,7 @@ function setSem(n){sem=n;document.querySelectorAll('[data-sem]').forEach(x=>x.se
   render(curF);paintShelf();if(typeof paintBooks==='function')paintBooks();paintLab(n)}
 const LAB={1:{u:'https://falkalil.github.io/science5/lab/',apk:'https://github.com/Falkalil/science5/raw/downloads/sciencelab.apk',n:'٧١',k:'dl-lab'},2:{u:'https://falkalil.github.io/science-s2/lab/',apk:'https://github.com/Falkalil/science-s2/raw/downloads/sciencelab-s2.apk',n:'٧٢',k:'dl-lab-s2'}};
 function paintLab(n){const L=LAB[n];document.querySelectorAll('[data-lab]').forEach(a=>a.href=L.u);document.querySelectorAll('[data-lab-apk]').forEach(a=>a.href=L.apk);
-  document.querySelectorAll('.labN').forEach(e=>e.textContent=L.n);document.querySelectorAll('.labS').forEach(e=>e.textContent=SN[n]);}
+  document.querySelectorAll('.labN').forEach(e=>e.textContent=L.n);document.querySelectorAll('.labNm').forEach(e=>e.textContent=n===1?'٣٦':'٣٨');document.querySelectorAll('.labSm').forEach(e=>e.textContent=SN[n]);document.querySelectorAll('.labS').forEach(e=>e.textContent=SN[n]);}
 document.querySelectorAll('[data-sem]').forEach(t=>t.addEventListener('click',()=>{setSem(+t.dataset.sem);if(t.closest('.semcards'))document.getElementById('books').scrollIntoView({behavior:'smooth'})}));
 render('all');
 document.querySelectorAll('[data-f]').forEach(t=>t.addEventListener('click',()=>{
