@@ -267,8 +267,8 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
     <div class="lact"><a class="lgo" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a><a class="lmini" id="labApkM" href="https://github.com/Falkalil/science-mid/raw/main/download/sciencelab-mid.apk" target="_blank" rel="noopener">🤖 تطبيق المعمل (APK)</a></div>
   </div>
   <ul class="stats">
-    <li><b>٩٣</b><span>كتابًا تفاعليًّا</span></li>
-    <li><b>٦</b><span>صفوف دراسية</span></li>
+    <li><b id="nBooks">١٠٢</b><span>كتابًا تفاعليًّا</span></li>
+    <li><b id="nGrades">٩</b><span>صفوف دراسية</span></li>
     <li><b>٣</b><span>طرق للوصول</span></li>
     <li><b>١٠٠٪</b><span>يعمل دون إنترنت</span></li>
   </ul>
@@ -392,7 +392,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
     <a class="wa" href="https://wa.me/966509230447" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>واتساب · <bdi dir="ltr">0509230447</bdi></a>
     <a class="tg" href="https://t.me/falkalil85" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>تليجرام · <bdi dir="ltr">@falkalil85</bdi></a>
   </div>
-  <small>الكتاب التفاعلي للمرحلة الابتدائية · <span class="semName">الفصل الدراسي الأول</span></small>
+  <small>الكتاب التفاعلي للمرحلتين الابتدائية والمتوسطة · <span class="semName">الفصل الدراسي الأول</span></small>
 </footer>
 <a class="float" href="https://wa.me/966509230447" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg style="color:#fff"><use href="#i-wa"/></svg></a>
 
@@ -554,6 +554,7 @@ books.push({sem:2,s:'english',g:6,name:'Top Goal 3',url:`https://falkalil.github
     off:`https://github.com/Falkalil/english-s2/raw/downloads/english6s2-offline.html`,offT:'ملف واحد يُفتح في المتصفح دون إنترنت',
     gh:`https://github.com/Falkalil/english-s2/tree/main/grade6-s2`});
 books.forEach(b=>{b.sem=b.sem||1;b.k=b.s+b.g+(b.sem===2?'-s2':'')});
+{const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);document.getElementById('nBooks').textContent=ar(books.length);document.getElementById('nGrades').textContent=ar(new Set(books.map(b=>b.g)).size);}
 const SO={science:0,math:1,arabic:2,islamic:3,social:4,english:5};
 const SUBJ={science:'العلوم',math:'الرياضيات',arabic:'لغتي',social:'الدراسات الاجتماعية',islamic:'الدراسات الإسلامية',english:'اللغة الإنجليزية'};
 function paintShelf(){const shelfOrder=books.filter(b=>b.sem===sem).sort((a,b)=>a.g-b.g||(a.s>b.s?-1:1));
