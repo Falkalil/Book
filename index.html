@@ -264,7 +264,7 @@ dialog.iosd::backdrop{background:rgba(10,25,30,.55)}
   <div class="labhero labmid" role="group" aria-label="المعمل الافتراضي للعلوم — المرحلة المتوسطة">
     <a class="lic" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lqm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#3d7bd9"/></linearGradient></defs><path d="M24 6h16M27 6v16L12 48a5 5 0 0 0 4.4 7.5h31.2A5 5 0 0 0 52 48L37 22V6" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 38h27l5.3 9.4a3.4 3.4 0 0 1-3 5.1H16.2a3.4 3.4 0 0 1-3-5.1Z" fill="url(#lqm)"/><circle cx="28" cy="45" r="2.6" fill="#fff" opacity=".8"/><circle cx="37" cy="42" r="1.8" fill="#fff" opacity=".7"/><circle cx="33" cy="32" r="1.6" fill="#e9d9a0"/><circle cx="30" cy="26" r="1.1" fill="#e9d9a0"/></svg></a>
     <a class="ltx" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener"><small>المرحلة المتوسطة · جديد</small><b>المعمل الافتراضي للعلوم</b><em class="labSm" style="font-style:normal;font-size:14px;color:var(--gold);font-weight:800">الفصل الدراسي الأول</em><span><i class="labNm" style="font-style:normal">٣٦</i> تجربة من كتب العلوم بمحاكاةٍ ثلاثية الأبعاد · من الأول إلى الثالث المتوسط</span></a>
-    <div class="lact"><a class="lgo" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a></div>
+    <div class="lact"><a class="lgo" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">ادخل المعمل ←</a><a class="lmini" data-labm href="https://falkalil.github.io/science-mid/lab/" target="_blank" rel="noopener">📲 ثبّت المعمل</a><a class="lmini" id="labApkM" href="https://github.com/Falkalil/science-mid/raw/main/download/sciencelab-mid.apk" target="_blank" rel="noopener">🤖 تطبيق المعمل (APK)</a></div>
   </div>
   <ul class="stats">
     <li><b>٩٣</b><span>كتابًا تفاعليًّا</span></li>
@@ -614,6 +614,7 @@ const perBook={};
 function paintBooks(){document.querySelectorAll('[data-n]').forEach(e=>{const v=perBook[e.dataset.n];e.textContent=v?' ('+fmt(v)+')':''})}
 try{const sv=+localStorage.getItem('book-sem');if(sv===2)setSem(2)}catch(e){}
 books.forEach(b=>{const k=b.k;hit('dl-'+k,false).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{})});
+document.getElementById('labApkM').addEventListener('click',()=>{hit('dl-lab-mid',true).catch(()=>{});hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{})});
 document.getElementById('labApk').addEventListener('click',()=>{hit(LAB[sem].k,true).catch(()=>{});hit('downloads',true).then(n=>{document.getElementById('cDownloads').textContent=fmt(n)}).catch(()=>{})});
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-dl]');if(!a)return;const k=a.dataset.dl;
   hit('dl-'+k,true).then(n=>{perBook[k]=n;paintBooks()}).catch(()=>{});
