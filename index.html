@@ -101,6 +101,10 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12);opacity:1
 .semcards button b{font-size:clamp(16px,4.2vw,21px);font-weight:800}.semcards button span{font-size:14px;opacity:.8}
 .semcards button[aria-pressed=true]{background:var(--gold);color:#0a2a35;border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .semcards button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.dlab{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,#15445a,#3d7eb9);color:#fff;text-decoration:none;box-shadow:0 6px 18px #15445a33}
+.dlab .dli{font-size:34px;flex:none}.dlab .dlt{flex:1;display:flex;flex-direction:column;gap:2px}.dlab b{font:800 19px Tajawal,sans-serif}.dlab small{font-size:13px;opacity:.9}
+.dlab .dlb{flex:none;background:var(--gold,#c1b489);color:#15445a;font-weight:800;border-radius:10px;padding:8px 14px}
+@media(max-width:600px){.dlab{flex-wrap:wrap}.dlab .dlb{width:100%;text-align:center}}
 .subj{grid-column:1/-1;margin:18px 0 0;padding:10px 16px;border-radius:12px;color:#fff;font:800 22px Tajawal,sans-serif}
 .subj:first-child{margin-top:0}.subj-science{background:var(--sci)}.subj-math{background:var(--math)}.subj-arabic{background:var(--ar)}.subj-social{background:var(--soc)}.subj-english{background:var(--eng)}.subj-islamic{background:var(--isl)}.subj-digital{background:var(--dig)}
 .soon{grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--paper);border:1px dashed var(--line);border-radius:18px;font:800 18px Tajawal,sans-serif;color:var(--ink)}
@@ -576,11 +580,12 @@ const grid=document.getElementById('grid');
 let oldDev=false;try{new Function('var a;a||=1')}catch(e){oldDev=true}
 const SN={1:'الفصل الدراسي الأول',2:'الفصل الدراسي الثاني'},PN={1:'الجزء الأول',2:'الجزء الثاني'};
 let sem=1,curF='all';paintShelf();
+function dlabStrip(){return `<a class="dlab" href="https://falkalil.github.io/Falkalil-digital/lab/" target="_blank" rel="noopener"><span class="dli">💻</span><span class="dlt"><b>معمل المهارات الرقمية</b><small>لابتوب افتراضي فيه كل البرامج والأدوات لمشاريع الوحدات، بخطوات الكتاب وتصحيح فوري · المرحلة الابتدائية · ${SN[sem]}</small></span><span class="dlb">افتح المعمل ←</span></a>`}
 function render(f){curF=f;
   const list=books.filter(b=>b.sem===sem&&(f==='all'||b.s===f));
   if(!list.length){grid.innerHTML=`<div class="soon">كتب ${SN[sem]} قريبًا بإذن الله</div>`;return}
   let last='';
-  grid.innerHTML=(oldDev?'<div class="oldios"><b>تنبيه:</b> نظام جهازك قديم، والكتب التفاعلية تحتاج iPadOS / iOS 14 أو أحدث. حدّث الجهاز من الإعدادات ← عام ← تحديث البرنامج، أو افتح الكتب من جهاز آخر.</div>':'')+list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>(b.s!==last?(last=b.s,`<h3 class="subj subj-${b.s}">${SUBJ[b.s]}</h3>`):'')+`
+  grid.innerHTML=(oldDev?'<div class="oldios"><b>تنبيه:</b> نظام جهازك قديم، والكتب التفاعلية تحتاج iPadOS / iOS 14 أو أحدث. حدّث الجهاز من الإعدادات ← عام ← تحديث البرنامج، أو افتح الكتب من جهاز آخر.</div>':'')+list.sort((a,b)=>(SO[a.s]-SO[b.s])||a.g-b.g).map(b=>(b.s!==last?(last=b.s,`<h3 class="subj subj-${b.s}">${SUBJ[b.s]}</h3>`+(b.s==='digital'?dlabStrip():'')):'')+`
   <article class="card">
     <a class="cover" href="${b.url}" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="covers/${b.k}.webp"><img loading="lazy" src="covers/${b.k}.jpg" alt="غلاف كتاب ${b.name} للصف ${G[b.g-1]}"></picture><span class="badge" style="background:var(--${b.s==='science'?'sci':b.s==='math'?'math':b.s==='social'?'soc':b.s==='english'?'eng':b.s==='islamic'?'isl':b.s==='digital'?'dig':'ar'})">${b.name}</span></a>
     <h3>${b.name} — الصف ${G[b.g-1]}<small>${SN[b.sem]} · ${PN[b.sem]}</small></h3>
