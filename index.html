@@ -580,7 +580,7 @@ const grid=document.getElementById('grid');
 let oldDev=false;try{new Function('var a;a||=1')}catch(e){oldDev=true}
 const SN={1:'الفصل الدراسي الأول',2:'الفصل الدراسي الثاني'},PN={1:'الجزء الأول',2:'الجزء الثاني'};
 let sem=1,curF='all';paintShelf();
-function dlabStrip(){return `<a class="dlab" href="https://falkalil.github.io/Falkalil-digital/lab/" target="_blank" rel="noopener"><span class="dli">💻</span><span class="dlt"><b>معمل المهارات الرقمية</b><small>لابتوب افتراضي فيه كل البرامج والأدوات لمشاريع الوحدات، بخطوات الكتاب وتصحيح فوري · المرحلة الابتدائية · ${SN[sem]}</small></span><span class="dlb">افتح المعمل ←</span></a>`}
+function dlabStrip(){return `<a class="dlab" href="https://falkalil.github.io/Falkalil-digital/lab/" target="_blank" rel="noopener"><span class="dli">💻</span><span class="dlt"><b>معمل المهارات الرقمية</b><small>لابتوب افتراضي فيه كل البرامج والأدوات لمشاريع الوحدات، بخطوات الكتاب وتصحيح فوري · المرحلتان الابتدائية والمتوسطة · ${SN[sem]}</small></span><span class="dlb">افتح المعمل ←</span></a>`}
 function render(f){curF=f;
   const list=books.filter(b=>b.sem===sem&&(f==='all'||b.s===f));
   if(!list.length){grid.innerHTML=`<div class="soon">كتب ${SN[sem]} قريبًا بإذن الله</div>`;return}
